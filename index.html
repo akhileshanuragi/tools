@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आयतन कैलकुलेटर | Volume Calculator Hindi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #3498db;
+            --secondary-dark: #2980b9;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --accent: #f39c12;
+            --white: #ffffff;
+            --gray: #e9ecef;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--white);
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            color: var(--white);
+            font-size: 1.8rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--white);
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--white);
+            min-width: 220px;
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            z-index: 10;
+            top: 100%;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: var(--dark);
+            padding: 12px 16px;
+            display: block;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+
+        /* Main Content */
+        .intro {
+            text-align: center;
+            margin: 30px 0 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            color: var(--white);
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 40px 0 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+            color: var(--dark);
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .calculator-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .calculator-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .calculator-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .calculator-card h3 i {
+            color: var(--primary);
+        }
+
+        .formula-box {
+            background: rgba(46, 204, 113, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid var(--primary);
+            flex-grow: 1;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn-calculate {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to right, var(--primary-dark), var(--secondary-dark));
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            border-left: 4px solid var(--secondary);
+            display: none;
+        }
+
+        .example {
+            background: rgba(243, 156, 18, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* More Calculators Section */
+        .more-calculators {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+            border: 1px solid var(--gray);
+        }
+
+        .more-calculators h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .calculator-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .calc-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gray);
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .calc-link:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 15px;
+                order: 3;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                display: none;
+                background: rgba(44, 62, 80, 0.95);
+                border-radius: 10px;
+                padding: 15px;
+                margin-top: 15px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+            
+            .dropdown-content a {
+                color: var(--white);
+            }
+            
+            .dropdown-content a:hover {
+                background: rgba(255, 255, 255, 0.2);
+            }
+            
+            .intro h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro {
+                padding: 20px;
+            }
+            
+            .intro h2 {
+                font-size: 1.8rem;
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .intro h2 {
+                font-size: 1.6rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .calculator-card h3 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Animation for cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calculator-card {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .calculator-card:nth-child(1) { animation-delay: 0.1s; }
+        .calculator-card:nth-child(2) { animation-delay: 0.2s; }
+        .calculator-card:nth-child(3) { animation-delay: 0.3s; }
+        .calculator-card:nth-child(4) { animation-delay: 0.4s; }
+        .calculator-card:nth-child(5) { animation-delay: 0.5s; }
+        .calculator-card:nth-child(6) { animation-delay: 0.6s; }
+        .calculator-card:nth-child(7) { animation-delay: 0.7s; }
+        .calculator-card:nth-child(8) { animation-delay: 0.8s; }
+        .calculator-card:nth-child(9) { animation-delay: 0.9s; }
+        .calculator-card:nth-child(10) { animation-delay: 1.0s; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <h1>आयतन कैलकुलेटर | Volume Calculator</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="https://calculatorssite.in/"><i class="fas fa-home"></i> होम | Home</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> हमारे बारे में | About</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> संपर्क करें | Contact</a></li>
+                    <li class="dropdown">
+                        <a href="#"><i class="fas fa-calculator"></i> और कैलकुलेटर | More</a>
+                        <div class="dropdown-content">
+                            <a href="https://calculatorssite.in/labh-profit-calculator-hindi/" target="_blank"><i class="fas fa-rupee-sign"></i> लाभ कैलकुलेटर | Profit Calculator</a>
+                            <a href="https://calculatorssite.in/pratishat-calculator/" target="_blank"><i class="fas fa-percentage"></i> प्रतिशत कैलकुलेटर | Percentage Calculator</a>
+                            <a href="https://calculatorssite.in/sadharan-byaj-calculator/" target="_blank"><i class="fas fa-coins"></i> साधारण ब्याज कैलकुलेटर | Simple Interest</a>
+                            <a href="https://calculatorssite.in/chakravridhi-byaj-calculator/" target="_blank"><i class="fas fa-chart-line"></i> चक्रवृद्धि ब्याज | Compound Interest</a>
+                            <a href="https://calculatorssite.in/age-calculator-in-hindi/" target="_blank"><i class="fas fa-birthday-cake"></i> आयु कैलकुलेटर | Age Calculator</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="intro">
+            <h2><i class="fas fa-shapes"></i> 3D आकृतियों का आयतन कैलकुलेटर | 3D Shapes Volume Calculator</h2>
+            <p>इस कैलकुलेटर के माध्यम से आप विभिन्न 3D आकृतियों का आयतन (वॉल्यूम) आसानी से कैलकुलेट कर सकते हैं। नीचे दिए गए विभिन्न आकृतियों में से किसी एक का चयन करें, उसकी विमाएं दर्ज करें, और कैलकुलेट बटन दबाएं।</p>
+            <p>प्रत्येक कैलकुलेटर के साथ उसका सूत्र और उपयोग करने की विधि हिंदी में दी गई है।</p>
+        </section>
+
+        <h2 class="section-title"><i class="fas fa-calculator"></i> आयतन कैलकुलेटर्स | Volume Calculators</h2>
+
+        <div class="calculator-grid">
+            <!-- Cube Volume Calculator -->
+            <div class="calculator-card">
+                <h3><i class="fas fa-cube"></i> घन आयतन कैलकुलेटर | Cube Volume</h3>
+                <p>घन एक त्रि-आयामी आकृति है जिसके सभी किनारे समान लंबाई के होते हैं।</p>
+                <div class="formula-box">
+                    <strong>सूत्र | Formula:</strong> आयतन = भुजा × भुजा × भुजा<br>
+                    V = a³
+                </div>
+                <div class="input-group">
+                    <label for="cube-side">भुजा की लंबाई (a) | Side Length:</label>
+                    <input type="number" id="cube-side" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <button class="btn-calculate" onclick="calculateCubeVolume()"><i class="fas fa-calculator"></i> आयतन की गणना करें | Calculate</button>
+                <div class="result" id="cube-result"></div>
+                <div class="example">
+                    <strong>उदाहरण | Example:</strong> यदि घन की भुजा 5 सेमी है, तो आयतन = 5 × 5 × 5 = 125 घन सेमी
+                </div>
+            </div>
+
+            <!-- Rectangular Tank Volume Calculator -->
+            <div class="calculator-card">
+                <h3><i class="fas fa-box"></i> आयताकार टैंक वॉल्यूम | Rectangular Tank</h3>
+                <p>आयताकार टैंक में लंबाई, चौड़ाई और ऊँचाई होती है।</p>
+                <div class="formula-box">
+                    <strong>सूत्र | Formula:</strong> आयतन = लंबाई × चौड़ाई × ऊँचाई<br>
+                    V = l × b × h
+                </div>
+                <div class="input-group">
+                    <label for="rect-length">लंबाई (l) | Length:</label>
+                    <input type="number" id="rect-length" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <div class="input-group">
+                    <label for="rect-width">चौड़ाई (b) | Width:</label>
+                    <input type="number" id="rect-width" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <div class="input-group">
+                    <label for="rect-height">ऊँचाई (h) | Height:</label>
+                    <input type="number" id="rect-height" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <button class="btn-calculate" onclick="calculateRectVolume()"><i class="fas fa-calculator"></i> आयतन की गणना करें | Calculate</button>
+                <div class="result" id="rect-result"></div>
+                <div class="example">
+                    <strong>उदाहरण | Example:</strong> लंबाई=10 सेमी, चौड़ाई=5 सेमी, ऊँचाई=8 सेमी<br>
+                    आयतन = 10 × 5 × 8 = 400 घन सेमी
+                </div>
+            </div>
+
+            <!-- Cylinder Volume Calculator -->
+            <div class="calculator-card">
+                <h3><i class="fas fa-drum"></i> सिलेंडर वॉल्यूम | Cylinder Volume</h3>
+                <p>बेलन एक ठोस आकृति है जिसके दो सिरे वृत्ताकार होते हैं और एक घुमावदार सतह होती है।</p>
+                <div class="formula-box">
+                    <strong>सूत्र | Formula:</strong> आयतन = π × त्रिज्या² × ऊँचाई<br>
+                    V = πr²h
+                </div>
+                <div class="input-group">
+                    <label for="cylinder-radius">त्रिज्या (r) | Radius:</label>
+                    <input type="number" id="cylinder-radius" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <div class="input-group">
+                    <label for="cylinder-height">ऊँचाई (h) | Height:</label>
+                    <input type="number" id="cylinder-height" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <button class="btn-calculate" onclick="calculateCylinderVolume()"><i class="fas fa-calculator"></i> आयतन की गणना करें | Calculate</button>
+                <div class="result" id="cylinder-result"></div>
+                <div class="example">
+                    <strong>उदाहरण | Example:</strong> त्रिज्या=4 सेमी, ऊँचाई=10 सेमी<br>
+                    आयतन = 3.1416 × 4² × 10 ≈ 502.65 घन सेमी
+                </div>
+            </div>
+
+            <!-- Cone Volume Calculator -->
+            <div class="calculator-card">
+                <h3><i class="fas fa-concierge-bell"></i> शंकु आयतन | Cone Volume</h3>
+                <p>शंकु एक त्रि-आयामी आकृति है जिसका आधार वृत्ताकार होता है और एक शीर्ष बिंदु पर संकरा होता है।</p>
+                <div class="formula-box">
+                    <strong>सूत्र | Formula:</strong> आयतन = (1/3) × π × त्रिज्या² × ऊँचाई<br>
+                    V = (1/3)πr²h
+                </div>
+                <div class="input-group">
+                    <label for="cone-radius">त्रिज्या (r) | Radius:</label>
+                    <input type="number" id="cone-radius" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <div class="input-group">
+                    <label for="cone-height">ऊँचाई (h) | Height:</label>
+                    <input type="number" id="cone-height" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <button class="btn-calculate" onclick="calculateConeVolume()"><i class="fas fa-calculator"></i> आयतन की गणना करें | Calculate</button>
+                <div class="result" id="cone-result"></div>
+                <div class="example">
+                    <strong>उदाहरण | Example:</strong> त्रिज्या=3 सेमी, ऊँचाई=7 सेमी<br>
+                    आयतन = (1/3) × 3.1416 × 3² × 7 ≈ 65.97 घन सेमी
+                </div>
+            </div>
+
+            <!-- Sphere Volume Calculator -->
+            <div class="calculator-card">
+                <h3><i class="fas fa-globe-asia"></i> गोलाकार आयतन | Sphere Volume</h3>
+                <p>गोला एक पूर्णतः गोलाकार त्रि-आयामी आकृति है जिसमें सभी बिंदु केंद्र से समान दूरी पर होते हैं।</p>
+                <div class="formula-box">
+                    <strong>सूत्र | Formula:</strong> आयतन = (4/3) × π × त्रिज्या³<br>
+                    V = (4/3)πr³
+                </div>
+                <div class="input-group">
+                    <label for="sphere-radius">त्रिज्या (r) | Radius:</label>
+                    <input type="number" id="sphere-radius" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <button class="btn-calculate" onclick="calculateSphereVolume()"><i class="fas fa-calculator"></i> आयतन की गणना करें | Calculate</button>
+                <div class="result" id="sphere-result"></div>
+                <div class="example">
+                    <strong>उदाहरण | Example:</strong> त्रिज्या=6 सेमी<br>
+                    आयतन = (4/3) × 3.1416 × 6³ ≈ 904.78 घन सेमी
+                </div>
+            </div>
+
+            <!-- Capsule Volume Calculator -->
+            <div class="calculator-card">
+                <h3><i class="fas fa-capsules"></i> कैप्सूल वॉल्यूम | Capsule Volume</h3>
+                <p>कैप्सूल एक सिलेंडर है जिसके दोनों सिरों पर गोलार्ध होते हैं।</p>
+                <div class="formula-box">
+                    <strong>सूत्र | Formula:</strong> आयतन = πr²((4/3)r + h)<br>
+                    जहाँ r त्रिज्या है और h सिलेंडर की ऊँचाई है
+                </div>
+                <div class="input-group">
+                    <label for="capsule-radius">त्रिज्या (r) | Radius:</label>
+                    <input type="number" id="capsule-radius" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <div class="input-group">
+                    <label for="capsule-height">सिलेंडर ऊँचाई (h) | Cylinder Height:</label>
+                    <input type="number" id="capsule-height" placeholder="सेमी में दर्ज करें | Enter in cm">
+                </div>
+                <button class="btn-calculate" onclick="calculateCapsuleVolume()"><i class="fas fa-calculator"></i> आयतन की गणना करें | Calculate</button>
+                <div class="result" id="capsule-result"></div>
+                <div class="example">
+                    <strong>उदाहरण | Example:</strong> त्रिज्या=2 सेमी, सिलेंडर ऊँचाई=8 सेमी<br>
+                    आयतन ≈ 3.1416 × 2² × ((4/3)×2 + 8) ≈ 150.8 घन सेमी
+                </div>
+            </div>
+        </div>
+
+
+
+        <section class="more-calculators">
+            <h3><i class="fas fa-calculator"></i> अन्य उपयोगी कैलकुलेटर | More Useful Calculators</h3>
+            <div class="calculator-links">
+                <a href="https://calculatorssite.in/labh-profit-calculator-hindi/" target="_blank" class="calc-link">
+                    <i class="fas fa-rupee-sign"></i> लाभ कैलकुलेटर | Profit Calculator
+                </a>
+                <a href="https://calculatorssite.in/pratishat-calculator/" target="_blank" class="calc-link">
+                    <i class="fas fa-percentage"></i> प्रतिशत कैलकुलेटर | Percentage Calculator
+                </a>
+                <a href="https://calculatorssite.in/sadharan-byaj-calculator/" target="_blank" class="calc-link">
+                    <i class="fas fa-coins"></i> साधारण ब्याज कैलकुलेटर | Simple Interest
+                </a>
+                <a href="https://calculatorssite.in/chakravridhi-byaj-calculator/" target="_blank" class="calc-link">
+                    <i class="fas fa-chart-line"></i> चक्रवृद्धि ब्याज | Compound Interest
+                </a>
+                <a href="https://calculatorssite.in/age-calculator-in-hindi/" target="_blank" class="calc-link">
+                    <i class="fas fa-birthday-cake"></i> आयु कैलकुलेटर | Age Calculator
+                </a>
+            </div>
+        </section>
+    </div>
+    
+    
+    
+    
+<h2 style="text-align: left;">&nbsp;Aayatan Calculator क्या है?</h2>
+<p><strong>Aayatan Calculator</strong>, जिसे अंग्रेज़ी में <strong>Volume Calculator</strong> कहा जाता है, एक ऐसा ऑनलाइन टूल है जिसकी मदद से आप किसी भी त्रि-आयामी आकृति (3D Shape) का <strong>सटीक आयतन (Volume)</strong> कुछ ही सेकंड में निकाल सकते हैं।</p>
+<p>चाहे आप छात्र हों, इंजीनियर हों, या किसी निर्माण कार्य से जुड़े हों – यह Volume Calculator आपकी गणनाओं को बेहद आसान बना देगा।&nbsp;</p><h2 style="text-align: left;">Aayatan Calculator कैसे काम करता है?</h2>
+<p>इस Volume Calculator को HTML, CSS और JavaScript की मदद से डिज़ाइन किया गया है। इसमें आप किसी भी आकृति की आवश्यक माप जैसे लंबाई, चौड़ाई, ऊँचाई, या त्रिज्या दर्ज करते हैं, और फिर यह <strong>Aayatan Calculator</strong> तुरंत आपको उस आकृति का आयतन बता देता है।</p>
+<p><strong>मुख्य विशेषताएँ</strong>:</p>
+<ul>
+<li>
+<p>तुरंत परिणाम</p>
+</li>
+<li>
+<p>मोबाइल फ्रेंडली डिज़ाइन</p>
+</li>
+<li>
+<p>उपयोग में सरल</p>
+</li>
+<li>
+<p>पूरी तरह से हिंदी भाषा में</p>
+</li>
+</ul>
+<hr />
+<h2 style="text-align: left;">विभिन्न आकृतियों के लिए Aayatan Calculator का उपयोग</h2>
+<h3>1. 🧊 घन (Cube)</h3>
+<ul>
+<li>
+<p><strong>सूत्र</strong>: आयतन = a³</p>
+</li>
+<li>
+<p><strong>Volume Calculator उदाहरण</strong>: यदि भुजा = 5 सेमी → आयतन = 125 घन सेमी</p>
+</li>
+</ul>
+<h3>2. 📦 आयताकार टैंक (Rectangular Tank)</h3>
+<ul>
+<li>
+<p><strong>सूत्र</strong>: l × b × h</p>
+</li>
+<li>
+<p><strong>Aayatan Calculator उपयोग</strong>: लंबाई = 10, चौड़ाई = 5, ऊँचाई = 8 → आयतन = 400 घन सेमी</p>
+</li>
+</ul>
+<h3>3. 🥫 बेलन (Cylinder)</h3>
+<ul>
+<li>
+<p><strong>सूत्र</strong>: πr²h</p>
+</li>
+<li>
+<p><strong>Volume Calculator का प्रयोग</strong>: r = 4, h = 10 → आयतन ≈ 502.65 घन सेमी</p>
+</li>
+</ul>
+<h3>4. ⛲ शंकु (Cone)</h3>
+<ul>
+<li>
+<p><strong>सूत्र</strong>: (1/3)πr²h</p>
+</li>
+<li>
+<p><strong>Aayatan Calculator उपयोग</strong>: r = 3, h = 7 → आयतन ≈ 65.97 घन सेमी</p>
+</li>
+</ul>
+<h3>5. 🌐 गोला (Sphere)</h3>
+<ul>
+<li>
+<p><strong>सूत्र</strong>: (4/3)πr³</p>
+</li>
+<li>
+<p><strong>Volume Calculator उदाहरण</strong>: r = 6 → आयतन ≈ 904.78 घन सेमी</p>
+</li>
+</ul>
+<h3>6. 💊 कैप्सूल (Capsule)</h3>
+<ul>
+<li>
+<p><strong>सूत्र</strong>: πr²((4/3)r + h)</p>
+</li>
+<li>
+<p><strong>Aayatan Calculator उपयोग</strong>: r = 2, h = 8 → आयतन ≈ 150.8 घन सेमी</p>
+</li>
+</ul>
+<hr />
+<h2>Volume Calculator किनके लिए उपयोगी है?</h2>
+<ul>
+<li>
+<p><strong>छात्र</strong>: गणित या विज्ञान के प्रोजेक्ट में</p>
+</li>
+<li>
+<p>&nbsp;<strong>इंजीनियर और आर्किटेक्ट्स</strong>: निर्माण से संबंधित गणना के लिए</p>
+</li>
+<li>
+<p><strong>शिक्षक और ट्यूटर</strong>: पढ़ाने में सहायक&nbsp;</p></li><li><p><strong>व्यवसायी</strong>: पैकेजिंग, स्टोरेज आदि में</p></li>
+</ul>
+<hr />
+<h2>&nbsp;Aayatan Calculator के फ़ायदे</h2>
+<p>✅ बिल्कुल <strong>मुफ़्त टूल</strong><br />
+✅ <strong>हिंदी भाषा में उपलब्ध</strong><br />
+✅ <strong>100% Responsive Design</strong><br />
+✅ हर डिवाइस पर सही से काम करता है<br />
+✅ जटिल गणनाएँ भी आसान</p>
+<hr />
+<h2>निष्कर्ष</h2>
+<p>यदि आप एक ऐसा ऑनलाइन टूल ढूंढ रहे हैं जो जटिल गणितीय आयतन की गणनाओं को कुछ ही पलों में हल कर दे – तो <strong>Aayatan Calculator</strong> आपके लिए सबसे बढ़िया विकल्प है। यह <strong>Volume Calculator</strong> न केवल उपयोग में आसान है, बल्कि इसकी भाषा और डिज़ाइन भी आपको हर बार इसका इस्तेमाल करने के लिए प्रेरित करेगा।</p>
+<hr />
+<h2>शेयर करें</h2>
+<p>यदि यह <strong>Volume Calculator in Hindi</strong> आपके काम आया हो, तो इसे अपने दोस्तों, छात्रों और सोशल मीडिया पर जरूर शेयर करें।</p>
+<hr />
+<p><br /></p>
+    
+
+    
+
+    <footer>
+        <p>© 2025 आयतन कैलकुलेटर | Volume Calculator. सभी अधिकार सुरक्षित।</p>
+        <p>विभिन्न ज्यामितीय आकृतियों के आयतन की गणना करने के लिए यह उपकरण</p>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('show');
+        });
+
+        // Cube Volume Calculation
+        function calculateCubeVolume() {
+            const side = parseFloat(document.getElementById('cube-side').value);
+            if (isNaN(side) || side <= 0) {
+                alert("कृपया भुजा की लंबाई दर्ज करें | Please enter side length");
+                return;
+            }
+            const volume = side * side * side;
+            document.getElementById('cube-result').innerHTML = `घन का आयतन = ${volume.toFixed(2)} घन सेमी | Volume = ${volume.toFixed(2)} cm³`;
+            document.getElementById('cube-result').style.display = 'block';
+        }
+
+        // Rectangular Tank Volume Calculation
+        function calculateRectVolume() {
+            const length = parseFloat(document.getElementById('rect-length').value);
+            const width = parseFloat(document.getElementById('rect-width').value);
+            const height = parseFloat(document.getElementById('rect-height').value);
+            
+            if (isNaN(length) || length <= 0 || isNaN(width) || width <= 0 || isNaN(height) || height <= 0) {
+                alert("कृपया सभी मान दर्ज करें | Please enter all values");
+                return;
+            }
+            
+            const volume = length * width * height;
+            document.getElementById('rect-result').innerHTML = `आयताकार टैंक का आयतन = ${volume.toFixed(2)} घन सेमी | Volume = ${volume.toFixed(2)} cm³`;
+            document.getElementById('rect-result').style.display = 'block';
+        }
+
+        // Cylinder Volume Calculation
+        function calculateCylinderVolume() {
+            const radius = parseFloat(document.getElementById('cylinder-radius').value);
+            const height = parseFloat(document.getElementById('cylinder-height').value);
+            
+            if (isNaN(radius) || radius <= 0 || isNaN(height) || height <= 0) {
+                alert("कृपया त्रिज्या और ऊँचाई दर्ज करें | Please enter radius and height");
+                return;
+            }
+            
+            const volume = Math.PI * radius * radius * height;
+            document.getElementById('cylinder-result').innerHTML = `सिलेंडर का आयतन = ${volume.toFixed(2)} घन सेमी | Volume = ${volume.toFixed(2)} cm³`;
+            document.getElementById('cylinder-result').style.display = 'block';
+        }
+
+        // Cone Volume Calculation
+        function calculateConeVolume() {
+            const radius = parseFloat(document.getElementById('cone-radius').value);
+            const height = parseFloat(document.getElementById('cone-height').value);
+            
+            if (isNaN(radius) || radius <= 0 || isNaN(height) || height <= 0) {
+                alert("कृपया त्रिज्या और ऊँचाई दर्ज करें | Please enter radius and height");
+                return;
+            }
+            
+            const volume = (1/3) * Math.PI * radius * radius * height;
+            document.getElementById('cone-result').innerHTML = `शंकु का आयतन = ${volume.toFixed(2)} घन सेमी | Volume = ${volume.toFixed(2)} cm³`;
+            document.getElementById('cone-result').style.display = 'block';
+        }
+
+        // Sphere Volume Calculation
+        function calculateSphereVolume() {
+            const radius = parseFloat(document.getElementById('sphere-radius').value);
+            
+            if (isNaN(radius) || radius <= 0) {
+                alert("कृपया त्रिज्या दर्ज करें | Please enter radius");
+                return;
+            }
+            
+            const volume = (4/3) * Math.PI * radius * radius * radius;
+            document.getElementById('sphere-result').innerHTML = `गोले का आयतन = ${volume.toFixed(2)} घन सेमी | Volume = ${volume.toFixed(2)} cm³`;
+            document.getElementById('sphere-result').style.display = 'block';
+        }
+
+        // Capsule Volume Calculation
+        function calculateCapsuleVolume() {
+            const radius = parseFloat(document.getElementById('capsule-radius').value);
+            const height = parseFloat(document.getElementById('capsule-height').value);
+            
+            if (isNaN(radius) || radius <= 0 || isNaN(height) || height <= 0) {
+                alert("कृपया त्रिज्या और सिलेंडर ऊँचाई दर्ज करें | Please enter radius and cylinder height");
+                return;
+            }
+            
+            const cylinderVolume = Math.PI * radius * radius * height;
+            const sphereVolume = (4/3) * Math.PI * radius * radius * radius;
+            const volume = cylinderVolume + sphereVolume;
+            
+            document.getElementById('capsule-result').innerHTML = `कैप्सूल का आयतन = ${volume.toFixed(2)} घन सेमी | Volume = ${volume.toFixed(2)} cm³`;
+            document.getElementById('capsule-result').style.display = 'block';
+        }
+
+        // Initialize with an example calculation
+        window.onload = function() {
+            document.getElementById('cube-side').value = 5;
+            calculateCubeVolume();
+        };
+    </script>
+</body>
+</html>
